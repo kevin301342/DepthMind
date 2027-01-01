@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "depthmind-tcot"
+version = "0.1.0"
+description = "Depth-aware visual rotary embeddings and tool-conditioned spatial question answering"
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+dependencies = ["numpy>=1.26,<3", "Pillow>=10,<14"]
+
+[project.optional-dependencies]
+qwen3vl = ["torch==2.7.0", "transformers==4.57.1", "peft==0.21.2", "lm-format-enforcer==0.11.3", "accelerate>=1,<2", "open3d==0.18.0"]
+qwen35 = ["torch==2.7.0", "transformers==5.17.0", "peft==0.22.0", "lm-format-enforcer==0.11.3", "accelerate>=1,<2", "open3d==0.18.0"]
+
+train = ["bitsandbytes>=0.45,<1"]
+perception = ["torch>=2.5,<3", "transformers==4.57.1", "accelerate>=1,<2"]
+benchmark = ["scipy>=1.10,<2"]
+
+[project.scripts]
+depthmind = "inference.run:main"
+depthmind-prepare = "external_tools.prepare:main"
+depthmind-questions = "benchmarks.questions:main"
+depthmind-prepare-dronepur = "external_tools.depth.dronepur:main"
+depthmind-dronepur = "inference.dronepur:main"
+depthmind-score-dronepur = "evaluation.evaluate_dronepur:main"
+
+[tool.setuptools]
+py-modules = ["train_depth_rope_qwen3vl", "dronepur_common"]
+
+[tool.setuptools.package-data]
+benchmarks = ["*.json"]
+"evaluation.dronepur" = ["LICENSE"]
+
+[tool.setuptools.packages.find]
+include = ["depthmind*", "drope*", "inference*", "tcot*", "external_tools*", "benchmarks*", "evaluation*"]
+namespaces = false
