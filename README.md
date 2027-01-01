@@ -8,7 +8,7 @@ DepthMind emphasizes on spatial reasoning in UAV imagery. **DRoPE** encodes pred
 
 | Dataset | Questions | Required data |
 |---|---|---|
-| [Open3DVQA](https://github.com/EmbodiedCity/Open3D-VQA.code) | 10,780 Relation · 1,450 [Metric](benchmarks/open3dvqa_metric_rank_random.json) | RGB images and `test_qa_non_t3ab.json` for Relation; train/validation QA for training |
+| [Open3DVQA](https://github.com/EmbodiedCity/Open3D-VQA.code) | 10,780 Relation · 1,450 [Metric](benchmarks/open3dvqa_metric_rank_random.json) | RGB images and `test_qa_non_t3ab.json` for Relation; train QA for training |
 | [UAVScenes](https://github.com/sijieaaa/UAVScenes) | 2,000 [UAVScenes-Metric](benchmarks/uavscenes_metric.json) | RGB images in the original `interval5_*` layout |
 | [Drone-PUR](https://huggingface.co/datasets/Henard224/Drone-PUR-Benchmark) | 6,498 across MIG, CJ, VG, MMR-VG and MVR-R | `images/`, `annotations/` and `metadata/` |
 
